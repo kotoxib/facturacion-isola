@@ -1,0 +1,135 @@
+@use '../base/variables' as *;
+
+/* ── Radio groups ─────────────────────────────────────────── */
+.mant-radio-group {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.35rem 0;
+}
+.mant-radio-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  label { font-size: 0.85rem; font-weight: 500; color: $color-text; cursor: pointer; }
+}
+
+/* ── Código preview badge ─────────────────────────────────── */
+.codigo-preview-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: $color-primary-bg;
+  color: $color-primary;
+  border: 1px solid rgba(27, 54, 140, 0.2);
+  border-radius: $radius-sm;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.5px;
+  i { font-size: 0.8rem; }
+}
+
+/* ── Aviso exportación (Extranjero) ───────────────────────── */
+.mant-aviso-exportacion {
+  margin-bottom: 1rem;
+  border-radius: $radius-sm;
+  overflow: hidden;
+}
+
+/* ── Form row top (radios + estado) ──────────────────────── */
+.form-row-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid $color-border;
+}
+.form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+.form-span-2 { grid-column: span 2; }
+.form-span-3 { grid-column: span 3; }
+
+/* ── Tab section inside dialog ────────────────────────────── */
+.form-tabs-section {
+  margin-top: 1.25rem;
+  border-top: 1px solid $color-border;
+  padding-top: 1rem;
+}
+.form-tabs-section .p-tabpanel {
+  padding: 0.75rem 0 0 0 !important;
+}
+
+/* ── Mini table actions inside tabs ───────────────────────── */
+.tab-table-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Cartera dialog ───────────────────────────────────────── */
+.cartera-asignados { margin-bottom: 1rem; }
+.cartera-busqueda  { margin-top: 1rem; }
+.cartera-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Tablas Generales nav highlight ───────────────────────── */
+.nav-item.tg-active {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ── Tipo servicio tags custom colors ─────────────────────── */
+.tag-judicial       { background: rgba(27,54,140,0.12) !important; color: $color-primary !important; }
+.tag-administrativo { background: rgba(245,158,11,0.12) !important; color: #b45309 !important; }
+
+/* ── Condicion cobranza layout ────────────────────────────── */
+.cobranza-form { padding: 0.25rem 0; }
+.cobranza-tipo-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid $color-border;
+}
+.cobranza-tipo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  label { font-size: 0.82rem; font-weight: 500; cursor: pointer; }
+}
+
+/* ── Tablas generales compact table ──────────────────────── */
+.tg-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.tg-section-note {
+  font-size: 0.78rem;
+  color: $color-text-muted;
+  font-style: italic;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Help text under inputs ──────────────────────────────── */
+.field-help {
+  font-size: 0.74rem;
+  color: $color-text-muted;
+  font-style: italic;
+  margin-top: 2px;
+}

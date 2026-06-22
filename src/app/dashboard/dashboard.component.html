@@ -1,0 +1,174 @@
+<div class="dashboard-container" [class.sidebar-collapsed]="sidebarCollapsed">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <i class="pi pi-balance-scale"></i>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">ISOLA</span>
+        <span class="brand-sub">Abogados</span>
+      </div>
+    </div>
+
+    <button class="sidebar-toggle-btn" (click)="toggleSidebar()" [title]="sidebarCollapsed ? 'Expandir menú' : 'Colapsar menú'">
+      <i class="pi pi-bars"></i>
+    </button>
+
+    <nav class="sidebar-nav">
+      <!-- Inicio -->
+      <a class="nav-item active" routerLink="/">
+        <i class="pi pi-home"></i><span>Inicio</span>
+      </a>
+
+      <!-- Operaciones -->
+      <a class="nav-item">
+        <i class="pi pi-file-edit"></i><span>Operaciones</span>
+      </a>
+
+      <!-- Mantenedor -->
+      <a class="nav-item" routerLink="/mantenimiento">
+        <i class="pi pi-cog"></i><span>Mantenedor</span>
+      </a>
+
+      <!-- Tablas Generales -->
+      <a class="nav-item" routerLink="/tablas-generales">
+        <i class="pi pi-table"></i><span>Tablas Generales</span>
+      </a>
+
+      <!-- Seguridad: grupo colapsable -->
+      <div class="nav-group-header" (click)="toggleSeguridad()">
+        <i class="pi pi-shield"></i>
+        <span>Seguridad</span>
+        <i class="pi pi-chevron-down nav-chevron"
+           [class.nav-chevron-up]="seguridadExpandida"
+           *ngIf="!sidebarCollapsed"></i>
+      </div>
+
+      <div class="nav-subitems" *ngIf="seguridadExpandida">
+        <a class="nav-subitem" routerLink="/seguridad">
+          <i class="pi pi-users"></i><span>Usuarios</span>
+        </a>
+        <a class="nav-subitem" routerLink="/seguridad">
+          <i class="pi pi-lock"></i><span>Roles y Permisos</span>
+        </a>
+        <a class="nav-subitem" routerLink="/seguridad">
+          <i class="pi pi-calendar-clock"></i><span>Historial de Coberturas</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="user-avatar"><i class="pi pi-user"></i></div>
+      <div class="user-info">
+        <span class="user-name">Admin</span>
+        <span class="user-role">Administrador</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>Dashboard</h1>
+        <span class="topbar-sub">Resumen ejecutivo de facturación</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-icon-btn notif" title="Notificaciones">
+          <i class="pi pi-bell"></i>
+          <span class="notif-badge">4</span>
+        </button>
+        <button class="topbar-icon-btn" title="Cerrar sesión">
+          <i class="pi pi-sign-out"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Filter bar -->
+    <section class="filter-bar">
+      <div class="filter-group">
+        <label class="filter-label">Periodo</label>
+        <p-datepicker [(ngModel)]="fechaRango" selectionMode="range" [readonlyInput]="true"
+                      placeholder="Seleccionar rango" dateFormat="dd/mm/yy" showButtonBar="true"
+                      [showIcon]="true" styleClass="filter-datepicker"
+                      (ngModelChange)="onFechaRangoChange($event)"/>
+      </div>
+      <div class="filter-shortcuts">
+        <button class="shortcut-btn" *ngFor="let p of periodoOptions"
+                [class.active]="periodoActivo === p.value"
+                [disabled]="rangoPersonalizado"
+                (click)="setRapido(p.value)">{{ p.label }}</button>
+        <span class="custom-range-tag" *ngIf="rangoPersonalizado">
+          <i class="pi pi-calendar-clock"></i> Rango personalizado
+        </span>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Usuario / Cartera</label>
+        <p-select [options]="usuarios" [(ngModel)]="usuarioSeleccionado"
+                  placeholder="Todos los usuarios" styleClass="filter-select"/>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Tipo de Cliente</label>
+        <p-selectbutton [options]="tiposCliente" [(ngModel)]="tipoCliente"
+                        optionLabel="label" optionValue="value"/>
+      </div>
+    </section>
+
+    <!-- KPI row -->
+    <section class="kpi-row" *ngIf="kpis">
+      <app-kpi-card
+        label="Facturación del Mes"
+        [value]="kpis.facturacionMes"
+        [variation]="kpis.facturacionMesVariacion"
+        icon="pi pi-dollar"
+        prefix="S/ "
+      />
+      <app-kpi-card
+        label="Pendientes Envío SUNAT"
+        [value]="kpis.facturasPendientesSunat"
+        [variation]="kpis.facturasPendientesSunatVariacion"
+        icon="pi pi-send"
+        suffix=" Facturas"
+        [warnIfPositive]="true"
+      />
+      <app-kpi-card
+        label="Cuentas por Cobrar"
+        [value]="kpis.cuentasPorCobrar"
+        [variation]="kpis.cuentasPorCobrarVariacion"
+        icon="pi pi-credit-card"
+        prefix="S/ "
+      />
+      <app-kpi-card
+        label="Facturas Vencidas"
+        [value]="kpis.facturasVencidas"
+        [variation]="kpis.facturasVencidasVariacion"
+        icon="pi pi-exclamation-circle"
+        suffix=" Facturas"
+        [subValue]="kpis.montoVencido"
+        [dangerIfPositive]="true"
+      />
+      <app-kpi-card
+        label="Clientes Facturados"
+        [value]="kpis.clientesFacturados"
+        [variation]="kpis.clientesFacturadosVariacion"
+        icon="pi pi-users"
+        suffix=" clientes"
+      />
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-section">
+      <app-charts-section [periodo]="periodoActivo"/>
+    </section>
+
+    <!-- Alert table -->
+    <section class="table-section">
+      <app-alert-table/>
+    </section>
+
+  </main>
+</div>

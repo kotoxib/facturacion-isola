@@ -1,0 +1,39 @@
+@use '../base/variables' as *;
+
+.filter-datepicker,
+.filter-select {
+  .p-inputtext, .p-select-label {
+    font-size: 0.85rem;
+    padding: 0.45rem 0.75rem;
+  }
+}
+
+.p-datatable.p-datatable-sm {
+  .p-datatable-thead > tr > th {
+    background: #f8fafc;
+    color: $color-text-muted;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 2px solid $color-border;
+  }
+  .p-datatable-tbody > tr > td {
+    font-size: 0.83rem;
+    padding: 0.6rem 0.75rem;
+    vertical-align: middle;
+  }
+  .p-datatable-tbody > tr:hover > td { background: $color-primary-bg; }
+}
+
+.p-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+}
+
+.p-selectbutton .p-button {
+  font-size: 0.8rem;
+  padding: 0.4rem 0.85rem;
+}

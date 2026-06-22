@@ -1,0 +1,62 @@
+@use '../base/variables' as *;
+
+.kpi-card {
+  background: $color-surface;
+  border-radius: $radius-card;
+  padding: 1.25rem 1.25rem 1rem;
+  box-shadow: $shadow-card;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  height: 100%;
+  box-sizing: border-box;
+  transition: box-shadow 0.2s, transform 0.15s;
+  border-top: 3px solid $color-primary;
+
+  &:hover { box-shadow: $shadow-hover; transform: translateY(-2px); }
+
+  &.kpi-warn  { border-top-color: $color-warn;   .kpi-icon-wrap { background: rgba(245, 158, 11, 0.12); i { color: $color-warn;   } } }
+  &.kpi-danger{ border-top-color: $color-danger;  .kpi-icon-wrap { background: rgba(239, 68,  68, 0.12); i { color: $color-danger; } } }
+}
+.kpi-icon-wrap {
+  width: 44px; height: 44px;
+  background: $color-primary-bg;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  i { font-size: 1.2rem; color: $color-primary; }
+}
+.kpi-body { flex: 1; min-width: 0; }
+.kpi-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.kpi-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: $color-text;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kpi-sub {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: $color-text-muted;
+}
+.kpi-variation {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.75rem;
+  margin-top: 5px;
+  color: $color-text-muted;
+  i { font-size: 0.7rem; }
+  &.positive { color: $color-success; }
+  &.negative { color: $color-danger; }
+}
